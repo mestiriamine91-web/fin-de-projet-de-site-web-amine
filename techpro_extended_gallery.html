@@ -1,0 +1,1431 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TechPro - Boutique E-commerce Premium</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        color: #333;
+        background: #f8f9fa;
+      }
+
+   
+      nav {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 1rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      nav .logo {
+        font-size: 1.8rem;
+        font-weight: bold;
+        color: white;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+        gap: 2rem;
+        flex-wrap: wrap;
+      }
+
+      nav a,
+      nav button {
+        color: white;
+        text-decoration: none;
+        transition: all 0.3s;
+        cursor: pointer;
+        background: none;
+        border: none;
+        font-size: 1rem;
+        font-weight: 500;
+      }
+
+      nav a:hover,
+      nav button:hover {
+        opacity: 0.9;
+        text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+      }
+
+      .cart-icon {
+        position: relative;
+        cursor: pointer;
+        font-size: 1.5rem;
+      }
+
+      .cart-count {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        background: #ff6b6b;
+        color: white;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.8rem;
+        font-weight: bold;
+      }
+
+    
+      .page {
+        display: none;
+      }
+
+      .page.active {
+        display: block;
+      }
+
+
+      .hero-banner {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 8rem 2rem;
+        text-align: center;
+        min-height: 600px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-banner::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,%3Csvg width="100" height="100" xmlns="http://www.w3.org/2000/svg"%3E%3Cg opacity="0.1"%3E%3Ccircle cx="50" cy="50" r="40" fill="white"/%3E%3C/g%3E%3C/svg%3E');
+        opacity: 0.5;
+      }
+
+      .hero-banner h1 {
+        font-size: 3.5rem;
+        margin-bottom: 1rem;
+        position: relative;
+        z-index: 1;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+      }
+
+      .hero-banner p {
+        font-size: 1.3rem;
+        margin-bottom: 2rem;
+        max-width: 700px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .hero-buttons {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        position: relative;
+        z-index: 1;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 1rem 2.5rem;
+        background: #ff6b6b;
+        color: white;
+        text-decoration: none;
+        border-radius: 50px;
+        transition: all 0.3s;
+        border: none;
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: 600;
+        box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+      }
+
+      .btn:hover {
+        background: #ff5252;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+      }
+
+      .btn-secondary {
+        background: white;
+        color: #667eea;
+      }
+
+      .btn-secondary:hover {
+        background: #f0f0f0;
+        color: #667eea;
+      }
+
+      .btn-small {
+        padding: 0.6rem 1.5rem;
+        font-size: 0.9rem;
+      }
+
+      .btn-danger {
+        background: #ff6b6b;
+      }
+
+      .btn-success {
+        background: #51cf66;
+      }
+
+      
+      .promo-banner {
+        background: linear-gradient(90deg, #ff6b6b 0%, #ff8c42 100%);
+        color: white;
+        padding: 2rem;
+        text-align: center;
+        font-size: 1.2rem;
+        font-weight: bold;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      }
+
+
+      .content-section {
+        max-width: 1200px;
+        margin: 3rem auto;
+        padding: 2rem;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      }
+
+      .content-section h2 {
+        color: #667eea;
+        margin-bottom: 2rem;
+        font-size: 2.5rem;
+      }
+
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        padding: 3rem 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .feature-card {
+        background: white;
+        padding: 2.5rem;
+        border-radius: 15px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        text-align: center;
+        transition: all 0.3s;
+        cursor: pointer;
+      }
+
+      .feature-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+      }
+
+      .feature-card h3 {
+        color: #667eea;
+        margin-bottom: 1rem;
+        font-size: 1.3rem;
+      }
+
+      .feature-icon {
+        font-size: 3.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .products-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 2rem;
+        padding: 3rem 2rem;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .product-card {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s;
+        position: relative;
+      }
+
+      .product-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+      }
+
+      .product-badge {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: #ff6b6b;
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: bold;
+        z-index: 10;
+      }
+
+      .product-image {
+        width: 100%;
+        height: 280px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4rem;
+        color: white;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .product-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s;
+      }
+
+      .product-card:hover .product-image img {
+        transform: scale(1.05);
+      }
+
+      .product-info {
+        padding: 1.5rem;
+      }
+
+      .product-name {
+        font-size: 1.2rem;
+        font-weight: bold;
+        margin-bottom: 0.5rem;
+        color: #333;
+      }
+
+      .product-price {
+        color: #ff6b6b;
+        font-size: 1.6rem;
+        font-weight: bold;
+        margin-bottom: 0.5rem;
+      }
+
+      .product-description {
+        color: #666;
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+        line-height: 1.4;
+      }
+
+      .product-actions {
+        display: flex;
+        gap: 0.5rem;
+      }
+
+      .product-actions button {
+        flex: 1;
+      }
+
+
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 1.5rem;
+        padding: 2rem;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .gallery-item {
+        position: relative;
+        overflow: hidden;
+        border-radius: 15px;
+        cursor: pointer;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        height: 280px;
+        transition: all 0.3s;
+      }
+
+      .gallery-item:hover {
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        transform: translateY(-5px);
+      }
+
+      .gallery-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s;
+      }
+
+      .gallery-item:hover img {
+        transform: scale(1.1);
+      }
+
+  
+      .pricing-table {
+        max-width: 1000px;
+        margin: 2rem auto;
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      }
+
+      .pricing-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+        border-bottom: 1px solid #eee;
+      }
+
+      .pricing-row:last-child {
+        border-bottom: none;
+      }
+
+      .pricing-cell {
+        padding: 1.5rem;
+        text-align: center;
+        border-right: 1px solid #eee;
+      }
+
+      .pricing-cell:last-child {
+        border-right: none;
+      }
+
+      .pricing-row.header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        font-weight: bold;
+      }
+
+      .form-section {
+        max-width: 600px;
+        margin: 3rem auto;
+        padding: 2.5rem;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      }
+
+      .form-section h2 {
+        margin-bottom: 2rem;
+        color: #667eea;
+        font-size: 1.8rem;
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        color: #333;
+      }
+
+      .form-group input,
+      .form-group textarea,
+      .form-group select {
+        width: 100%;
+        padding: 0.9rem;
+        border: 2px solid #eee;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-family: inherit;
+        transition: all 0.3s;
+      }
+
+      .form-group textarea {
+        resize: vertical;
+        min-height: 120px;
+      }
+
+      .form-group input:focus,
+      .form-group textarea:focus,
+      .form-group select:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 10px rgba(102, 126, 234, 0.2);
+      }
+
+      .payment-options {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.5rem;
+        margin: 2rem 0;
+      }
+
+      .payment-option {
+        border: 2px solid #eee;
+        padding: 1.5rem;
+        border-radius: 10px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .payment-option:hover {
+        border-color: #667eea;
+        background: #f8f9ff;
+      }
+
+      .payment-option.selected {
+        border-color: #667eea;
+        background: #f8f9ff;
+      }
+
+      .payment-option input[type="radio"] {
+        margin-right: 0.5rem;
+      }
+
+      .payment-icon {
+        font-size: 2.5rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .cart-container {
+        max-width: 1000px;
+        margin: 3rem auto;
+        padding: 2rem;
+      }
+
+      .cart-items {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+      }
+
+      .cart-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.5rem;
+        border-bottom: 1px solid #eee;
+      }
+
+      .cart-item:last-child {
+        border-bottom: none;
+      }
+
+      .item-details {
+        flex: 1;
+      }
+
+      .item-name {
+        font-weight: bold;
+        margin-bottom: 0.5rem;
+        font-size: 1.1rem;
+      }
+
+      .item-price {
+        color: #ff6b6b;
+        font-weight: bold;
+        font-size: 1.1rem;
+      }
+
+      .item-quantity {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .quantity-btn {
+        background: #f0f0f0;
+        border: none;
+        width: 35px;
+        height: 35px;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: all 0.3s;
+        font-weight: bold;
+      }
+
+      .quantity-btn:hover {
+        background: #667eea;
+        color: white;
+      }
+
+      .remove-btn {
+        background: #ff6b6b;
+        color: white;
+        border: none;
+        padding: 0.6rem 1.2rem;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: all 0.3s;
+        font-weight: 600;
+      }
+
+      .remove-btn:hover {
+        background: #ff5252;
+      }
+
+      .cart-summary {
+        background: white;
+        border-radius: 15px;
+        padding: 2rem;
+        margin-top: 2rem;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      }
+
+      .summary-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 1rem;
+        font-size: 1.1rem;
+      }
+
+      .summary-row.total {
+        font-weight: bold;
+        font-size: 1.4rem;
+        color: #667eea;
+        border-top: 2px solid #eee;
+        padding-top: 1rem;
+      }
+
+      .empty-cart {
+        text-align: center;
+        padding: 3rem;
+        color: #666;
+      }
+
+      .cta-section {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 3rem 2rem;
+        text-align: center;
+        margin-top: 3rem;
+        border-radius: 15px;
+        margin-left: 2rem;
+        margin-right: 2rem;
+      }
+
+      .cta-section p {
+        margin-bottom: 1.5rem;
+        font-size: 1.2rem;
+      }
+
+      footer {
+        background: #1a1a1a;
+        color: white;
+        padding: 3rem 2rem;
+        margin-top: 3rem;
+      }
+
+      .footer-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        margin-bottom: 2rem;
+      }
+
+      .footer-section h3 {
+        margin-bottom: 1rem;
+        color: #ff6b6b;
+      }
+
+      .footer-section ul {
+        list-style: none;
+      }
+
+      .footer-section ul li {
+        margin-bottom: 0.5rem;
+      }
+
+      .footer-section a {
+        color: #ccc;
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+
+      .footer-section a:hover {
+        color: #ff6b6b;
+      }
+
+      .footer-bottom {
+        text-align: center;
+        padding-top: 2rem;
+        border-top: 1px solid #333;
+        color: #999;
+      }
+
+    
+      .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+      }
+
+      .modal.active {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .modal-content {
+        background-color: white;
+        padding: 2.5rem;
+        border-radius: 15px;
+        max-width: 500px;
+        width: 90%;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+      }
+
+      .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+      }
+
+      .modal-header h2 {
+        color: #667eea;
+      }
+
+      .close-btn {
+        background: none;
+        border: none;
+        font-size: 1.8rem;
+        cursor: pointer;
+        color: #999;
+      }
+
+      @media (max-width: 768px) {
+        nav ul {
+          gap: 1rem;
+        }
+
+        .hero-banner h1 {
+          font-size: 2rem;
+        }
+
+        .products-grid {
+          grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        }
+
+        .cart-item {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 1rem;
+        }
+
+        .pricing-row {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .payment-options {
+          grid-template-columns: 1fr;
+        }
+
+        .gallery {
+          grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="logo">🛍️ TechPro</div>
+      <ul>
+        <li><button onclick="showPage('home')">Accueil</button></li>
+        <li><button onclick="showPage('about')">À propos</button></li>
+        <li><button onclick="showPage('products')">Produits</button></li>
+        <li><button onclick="showPage('gallery')">Galerie</button></li>
+        <li><button onclick="showPage('pricing')">Tarifs</button></li>
+        <li><button onclick="showPage('contact')">Contact</button></li>
+        <li class="cart-icon" onclick="showPage('cart')">
+          🛒
+          <span class="cart-count" id="cartCount">0</span>
+        </li>
+      </ul>
+    </nav>
+
+    
+    <div id="home" class="page active">
+      <div class="promo-banner">
+        🎉 Offre Spéciale : Jusqu'à 30% de réduction sur les produits
+        sélectionnés !
+      </div>
+
+      <div class="hero-banner">
+        <h1>Bienvenue chez TechPro</h1>
+        <p>
+          Découvrez les dernières innovations technologiques et transformez
+          votre quotidien
+        </p>
+        <div class="hero-buttons">
+          <button class="btn" onclick="showPage('products')">
+            Découvrir nos produits
+          </button>
+          <button class="btn btn-secondary" onclick="showPage('contact')">
+            Nous contacter
+          </button>
+        </div>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card" onclick="showPage('products')">
+          <div class="feature-icon">⚡</div>
+          <h3>Performance</h3>
+          <p>Technologie de pointe pour des performances exceptionnelles</p>
+        </div>
+        <div class="feature-card" onclick="showPage('products')">
+          <div class="feature-icon">🔒</div>
+          <h3>Sécurité</h3>
+          <p>Vos données protégées avec les meilleurs standards</p>
+        </div>
+        <div class="feature-card" onclick="showPage('products')">
+          <div class="feature-icon">🌍</div>
+          <h3>Écologique</h3>
+          <p>Produits durables et respectueux de l'environnement</p>
+        </div>
+        <div class="feature-card" onclick="showPage('products')">
+          <div class="feature-icon">💳</div>
+          <h3>Paiement Sécurisé</h3>
+          <p>Plusieurs options de paiement disponibles</p>
+        </div>
+      </div>
+
+      <div class="cta-section">
+        <p>Prêt à découvrir nos produits ?</p>
+        <button class="btn" onclick="showPage('products')">
+          Voir le catalogue complet
+        </button>
+      </div>
+    </div>
+
+    <div id="about" class="page">
+      <div
+        class="hero-banner"
+        style="background: linear-gradient(135deg, #764ba2 0%, #667eea 100%)"
+      >
+        <h1>À Propos de TechPro</h1>
+        <p>Découvrez notre histoire et notre mission</p>
+      </div>
+
+      <div class="content-section">
+        <h2>Notre Histoire</h2>
+        <p>
+          Fondée en 2015, TechPro est devenue l'un des leaders du marché
+          technologique. Notre mission est de fournir des produits de haute
+          qualité qui améliorent la vie quotidienne de nos clients.
+        </p>
+
+        <h2 style="margin-top: 2rem">Notre Équipe</h2>
+        <p>
+          Nous sommes une équipe de passionnés de technologie, d'ingénieurs et
+          de designers travaillant ensemble pour créer les meilleurs produits du
+          marché.
+        </p>
+
+        <h2 style="margin-top: 2rem">Nos Valeurs</h2>
+        <ul style="margin-left: 2rem; margin-top: 1rem">
+          <li>Innovation constante</li>
+          <li>Qualité sans compromis</li>
+          <li>Respect de l'environnement</li>
+          <li>Service client excellent</li>
+          <li>Transparence et intégrité</li>
+        </ul>
+      </div>
+
+      <div class="cta-section">
+        <p>Intéressé par nos produits ?</p>
+        <button class="btn" onclick="showPage('products')">
+          Voir nos produits
+        </button>
+      </div>
+    </div>
+
+    <div id="products" class="page">
+      <div
+        class="hero-banner"
+        style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%)"
+      >
+        <h1>Notre Catalogue</h1>
+        <p>Explorez notre gamme complète de produits technologiques premium</p>
+      </div>
+
+      <div class="products-grid" id="productsGrid">
+    
+      </div>
+
+      <div class="cta-section">
+        <p>Vous avez des questions ?</p>
+        <button class="btn" onclick="showPage('contact')">
+          Nous contacter
+        </button>
+      </div>
+    </div>
+
+    
+    <div id="gallery" class="page">
+      <div
+        class="hero-banner"
+        style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%)"
+      >
+        <h1>Galerie Photos Premium</h1>
+        <p>Découvrez notre collection complète de photos haute qualité</p>
+      </div>
+
+      <div class="gallery" id="galleryContainer">
+        
+      </div>
+
+      <div class="cta-section">
+        <p>Vous aimez ce que vous voyez ?</p>
+        <button class="btn" onclick="showPage('products')">
+          Acheter maintenant
+        </button>
+      </div>
+    </div>
+
+    <div id="pricing" class="page">
+      <div
+        class="hero-banner"
+        style="background: linear-gradient(135deg, #764ba2 0%, #667eea 100%)"
+      >
+        <h1>Nos Tarifs</h1>
+        <p>Consultez nos prix et nos offres spéciales</p>
+      </div>
+
+      <div class="content-section">
+        <h2>Tableau de Tarification</h2>
+        <div class="pricing-table">
+          <div class="pricing-row header">
+            <div class="pricing-cell">Produit</div>
+            <div class="pricing-cell">Prix</div>
+            <div class="pricing-cell">Stock</div>
+            <div class="pricing-cell">Action</div>
+          </div>
+          <div id="pricingTableBody">
+            
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-section">
+        <p>Prêt à acheter ?</p>
+        <button class="btn" onclick="showPage('products')">
+          Voir les produits
+        </button>
+      </div>
+    </div>
+
+ 
+    <div id="contact" class="page">
+      <div
+        class="hero-banner"
+        style="background: linear-gradient(135deg, #764ba2 0%, #667eea 100%)"
+      >
+        <h1>Nous Contacter</h1>
+        <p>Avez-vous des questions ? Nous sommes là pour vous aider</p>
+      </div>
+
+      <div class="form-section">
+        <h2>Formulaire de Contact</h2>
+        <form onsubmit="handleContact(event)">
+          <div class="form-group">
+            <label for="contact-name">Nom Complet</label>
+            <input type="text" id="contact-name" name="name" required />
+          </div>
+          <div class="form-group">
+            <label for="contact-email">Adresse Email</label>
+            <input type="email" id="contact-email" name="email" required />
+          </div>
+          <div class="form-group">
+            <label for="contact-phone">Téléphone</label>
+            <input type="tel" id="contact-phone" name="phone" />
+          </div>
+          <div class="form-group">
+            <label for="contact-subject">Sujet</label>
+            <input type="text" id="contact-subject" name="subject" required />
+          </div>
+          <div class="form-group">
+            <label for="contact-message">Message</label>
+            <textarea id="contact-message" name="message" required></textarea>
+          </div>
+          <button type="submit" class="btn" style="width: 100%">Envoyer</button>
+        </form>
+      </div>
+
+      <div
+        style="
+          max-width: 600px;
+          margin: 2rem auto;
+          padding: 2rem;
+          background: white;
+          border-radius: 15px;
+          box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        "
+      >
+        <h3 style="color: #667eea; margin-bottom: 1rem">
+          Autres moyens de nous contacter
+        </h3>
+        <p><strong>📧 Email:</strong> contact@techpro.com</p>
+        <p><strong>📞 Téléphone:</strong> +33 1 23 45 67 89</p>
+        <p>
+          <strong>📍 Adresse:</strong> 123 Rue de la Technologie, 75000 Paris
+        </p>
+      </div>
+    </div>
+
+
+    <div id="cart" class="page">
+      <div
+        class="hero-banner"
+        style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%)"
+      >
+        <h1>Votre Panier</h1>
+        <p>Vérifiez vos articles avant de passer commande</p>
+      </div>
+
+      <div class="cart-container">
+        <div id="cartItems" class="cart-items">
+          <div class="empty-cart">
+            <p>Votre panier est vide</p>
+            <button class="btn" onclick="showPage('products')">
+              Continuer les achats
+            </button>
+          </div>
+        </div>
+
+        <div class="cart-summary">
+          <div class="summary-row">
+            <span>Sous-total:</span>
+            <span id="subtotal">0 €</span>
+          </div>
+          <div class="summary-row">
+            <span>Livraison:</span>
+            <span id="shipping">0 €</span>
+          </div>
+          <div class="summary-row">
+            <span>TVA (20%):</span>
+            <span id="tax">0 €</span>
+          </div>
+          <div class="summary-row total">
+            <span>Total:</span>
+            <span id="total">0 €</span>
+          </div>
+        </div>
+
+        <div class="content-section" style="margin-top: 2rem">
+          <h2>Options de Paiement</h2>
+          <div class="payment-options" id="paymentOptions">
+            <label class="payment-option selected">
+              <input type="radio" name="payment" value="card" checked />
+              <div class="payment-icon">💳</div>
+              <div><strong>Carte Bancaire</strong></div>
+              <small>Visa, Mastercard, Amex</small>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="payment" value="transfer" />
+              <div class="payment-icon">🏦</div>
+              <div><strong>Virement Bancaire</strong></div>
+              <small>Paiement direct</small>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="payment" value="cod" />
+              <div class="payment-icon">💰</div>
+              <div><strong>Paiement à la Livraison</strong></div>
+              <small>Payez à la réception</small>
+            </label>
+          </div>
+
+          <button
+            class="btn"
+            style="width: 100%; margin-top: 2rem; padding: 1.2rem"
+            onclick="checkout()"
+          >
+            Procéder au paiement
+          </button>
+        </div>
+      </div>
+
+      <div class="cta-section">
+        <p>Besoin d'aide ?</p>
+        <button class="btn" onclick="showPage('contact')">
+          Nous contacter
+        </button>
+      </div>
+    </div>
+
+  
+    <footer>
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>À Propos</h3>
+          <ul>
+            <li>
+              <a href="#" onclick="showPage('about')">À propos de TechPro</a>
+            </li>
+            <li><a href="#">Nos valeurs</a></li>
+            <li><a href="#">Nos produits</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Support</h3>
+          <ul>
+            <li>
+              <a href="#" onclick="showPage('contact')">Nous contacter</a>
+            </li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Conditions d'utilisation</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Suivez-nous</h3>
+          <ul>
+            <li><a href="#">Facebook</a></li>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">Twitter</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Paiements Acceptés</h3>
+          <ul>
+            <li>💳 Carte Bancaire</li>
+            <li>🏦 Virement Bancaire</li>
+            <li>💰 Paiement à la Livraison</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 TechPro. Tous droits réservés.</p>
+      </div>
+    </footer>
+
+    <script>
+     
+      let products = [
+        {
+          id: 1,
+          name: "Smartphone Pro Max",
+          price: 999,
+          stock: 15,
+          desc: 'Écran AMOLED 6.7", Processeur dernière génération, Caméra 108MP',
+          image:
+            "https://images.unsplash.com/photo-1511707267537-b85faf00021e?w=400&h=400&fit=crop",
+          badge: "-20%",
+        },
+        {
+          id: 2,
+          name: "Laptop Ultra",
+          price: 1499,
+          stock: 8,
+          desc: "16GB RAM, SSD 512GB, Processeur Intel i7, Batterie 15h",
+          image:
+            "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=400&h=400&fit=crop",
+          badge: "-15%",
+        },
+        {
+          id: 3,
+          name: "Smartwatch Elite",
+          price: 399,
+          stock: 25,
+          desc: "Écran AMOLED, Capteurs de santé, GPS intégré, Autonomie 7 jours",
+          image:
+            "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=400&fit=crop",
+          badge: "Populaire",
+        },
+        {
+          id: 4,
+          name: "Casque Audio Premium",
+          price: 299,
+          stock: 30,
+          desc: "Réduction bruit active, Audio haute fidélité, Autonomie 30h",
+          image:
+            "https://images.unsplash.com/photo-1487215078519-e21cc028cb29?w=400&h=400&fit=crop",
+          badge: "Nouveau",
+        },
+        {
+          id: 5,
+          name: "Caméra Mirrorless",
+          price: 1899,
+          stock: 5,
+          desc: "Capteur 45MP, Vidéo 8K, Stabilisation optique, Écran tactile",
+          image:
+            "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=400&h=400&fit=crop",
+          badge: "Premium",
+        },
+        {
+          id: 6,
+          name: "Moniteur 4K",
+          price: 599,
+          stock: 12,
+          desc: "Résolution 4K, Taux de rafraîchissement 144Hz, HDR10",
+          image:
+            "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=400&h=400&fit=crop",
+          badge: "-10%",
+        },
+      ];
+
+      let cart = [];
+
+      const galleryImages = [
+        "https://images.unsplash.com/photo-1511707267537-b85faf00021e?w=500&h=500&fit=crop",
+        "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=500&h=500&fit=crop",
+        "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&h=500&fit=crop",
+        "https://images.unsplash.com/photo-1487215078519-e21cc028cb29?w=500&h=500&fit=crop",
+        "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=500&h=500&fit=crop",
+        "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=500&h=500&fit=crop",
+        "https://images.unsplash.com/photo-1484704849700-f032a568e944?w=500&h=500&fit=crop",
+        "https://images.unsplash.com/photo-1552820728-8ac41f1ce891?w=500&h=500&fit=crop",
+        "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500&h=500&fit=crop",
+        "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=500&h=500&fit=crop",
+        "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&h=500&fit=crop",
+        "https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=500&h=500&fit=crop",
+        "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&h=500&fit=crop",
+        "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=500&h=500&fit=crop",
+        "https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=500&h=500&fit=crop",
+        "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&h=500&fit=crop",
+        "https://images.unsplash.com/photo-1484704849700-f032a568e944?w=500&h=500&fit=crop",
+        "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&h=500&fit=crop",
+        "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500&h=500&fit=crop",
+        "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=500&h=500&fit=crop",
+        "https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=500&h=500&fit=crop",
+        "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=500&h=500&fit=crop",
+        "https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=500&h=500&fit=crop",
+        "https://images.unsplash.com/photo-1484704849700-f032a568e944?w=500&h=500&fit=crop",
+      ];
+
+      function showPage(pageId) {
+        const pages = document.querySelectorAll(".page");
+        pages.forEach((page) => page.classList.remove("active"));
+        document.getElementById(pageId).classList.add("active");
+        window.scrollTo(0, 0);
+
+        if (pageId === "products") renderProducts();
+        if (pageId === "gallery") renderGallery();
+        if (pageId === "pricing") renderPricing();
+      }
+
+
+      function renderProducts() {
+        const grid = document.getElementById("productsGrid");
+        grid.innerHTML = products
+          .map(
+            (product) => `
+                <div class="product-card">
+                    ${product.badge ? `<div class="product-badge">${product.badge}</div>` : ""}
+                    <div class="product-image">
+                        <img src="${product.image}" alt="${product.name}" onerror="this.src='https://via.placeholder.com/400x400?text=${encodeURIComponent(product.name)}'">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-price">${product.price} €</div>
+                        <div class="product-description">${product.desc}</div>
+                        <div class="product-actions">
+                            <button class="btn btn-small" onclick="addToCart(${product.id})">Ajouter au panier</button>
+                        </div>
+                    </div>
+                </div>
+            `,
+          )
+          .join("");
+      }
+
+      function renderGallery() {
+        const gallery = document.getElementById("galleryContainer");
+        gallery.innerHTML = galleryImages
+          .map(
+            (img, index) => `
+                <div class="gallery-item">
+                    <img src="${img}" alt="Produit ${index + 1}" onerror="this.src='https://via.placeholder.com/500x500?text=Produit+${index + 1}'">
+                </div>
+            `,
+          )
+          .join("");
+      }
+
+    
+      function renderPricing() {
+        const table = document.getElementById("pricingTableBody");
+        table.innerHTML = products
+          .map(
+            (product) => `
+                <div class="pricing-row">
+                    <div class="pricing-cell">${product.name}</div>
+                    <div class="pricing-cell"><strong>${product.price} €</strong></div>
+                    <div class="pricing-cell">${product.stock} unités</div>
+                    <div class="pricing-cell"><button class="btn btn-small" onclick="addToCart(${product.id})">Acheter</button></div>
+                </div>
+            `,
+          )
+          .join("");
+      }
+
+   
+      function addToCart(productId) {
+        const product = products.find((p) => p.id === productId);
+        const existingItem = cart.find((item) => item.id === productId);
+
+        if (existingItem) {
+          existingItem.quantity++;
+        } else {
+          cart.push({
+            id: product.id,
+            name: product.name,
+            price: product.price,
+            quantity: 1,
+          });
+        }
+
+        updateCart();
+        alert(`✅ ${product.name} ajouté au panier !`);
+      }
+
+      function updateCart() {
+        const cartCount = document.getElementById("cartCount");
+        const cartItems = document.getElementById("cartItems");
+
+        const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+        cartCount.textContent = totalItems;
+
+        if (cart.length === 0) {
+          cartItems.innerHTML = `
+                    <div class="empty-cart">
+                        <p>Votre panier est vide</p>
+                        <button class="btn" onclick="showPage('products')">Continuer les achats</button>
+                    </div>
+                `;
+        } else {
+          cartItems.innerHTML = cart
+            .map(
+              (item, index) => `
+                    <div class="cart-item">
+                        <div class="item-details">
+                            <div class="item-name">${item.name}</div>
+                            <div class="item-price">${item.price} €</div>
+                        </div>
+                        <div class="item-quantity">
+                            <button class="quantity-btn" onclick="decreaseQuantity(${index})">−</button>
+                            <span>${item.quantity}</span>
+                            <button class="quantity-btn" onclick="increaseQuantity(${index})">+</button>
+                        </div>
+                        <button class="remove-btn" onclick="removeFromCart(${index})">Supprimer</button>
+                    </div>
+                `,
+            )
+            .join("");
+        }
+
+        updateCartSummary();
+      }
+
+      function increaseQuantity(index) {
+        cart[index].quantity++;
+        updateCart();
+      }
+
+      function decreaseQuantity(index) {
+        if (cart[index].quantity > 1) {
+          cart[index].quantity--;
+        } else {
+          removeFromCart(index);
+        }
+        updateCart();
+      }
+
+      function removeFromCart(index) {
+        cart.splice(index, 1);
+        updateCart();
+      }
+
+      function updateCartSummary() {
+        const subtotal = cart.reduce(
+          (sum, item) => sum + item.price * item.quantity,
+          0,
+        );
+        const shipping = subtotal > 0 ? (subtotal > 500 ? 0 : 15) : 0;
+        const tax = (subtotal + shipping) * 0.2;
+        const total = subtotal + shipping + tax;
+
+        document.getElementById("subtotal").textContent =
+          subtotal.toFixed(2) + " €";
+        document.getElementById("shipping").textContent =
+          shipping.toFixed(2) + " €";
+        document.getElementById("tax").textContent = tax.toFixed(2) + " €";
+        document.getElementById("total").textContent = total.toFixed(2) + " €";
+      }
+
+      function checkout() {
+        if (cart.length === 0) {
+          alert("Votre panier est vide !");
+          return;
+        }
+
+        const paymentMethod = document.querySelector(
+          'input[name="payment"]:checked',
+        ).value;
+        let paymentText = "";
+
+        if (paymentMethod === "card") {
+          paymentText = "Carte Bancaire";
+        } else if (paymentMethod === "transfer") {
+          paymentText = "Virement Bancaire";
+        } else if (paymentMethod === "cod") {
+          paymentText = "Paiement à la Livraison";
+        }
+
+        const total = document.getElementById("total").textContent;
+        alert(
+          `✅ Commande confirmée !\n\nMéthode de paiement: ${paymentText}\nTotal: ${total}\n\nMerci pour votre achat !`,
+        );
+
+        cart = [];
+        updateCart();
+        showPage("home");
+      }
+
+      function handleContact(event) {
+        event.preventDefault();
+        const name = document.getElementById("contact-name").value;
+        alert(
+          `✅ Merci ${name}, votre message a été envoyé. Nous vous recontacterons bientôt.`,
+        );
+        event.target.reset();
+      }
+      document.addEventListener("DOMContentLoaded", function () {
+        const paymentOptions = document.querySelectorAll(".payment-option");
+        paymentOptions.forEach((option) => {
+          option.addEventListener("click", function () {
+            paymentOptions.forEach((opt) => opt.classList.remove("selected"));
+            this.classList.add("selected");
+          });
+        });
+      });
+e
+      updateCart();
+    </script>
+  </body>
+</html>
